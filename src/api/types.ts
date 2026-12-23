@@ -70,6 +70,8 @@ export interface ModerationRequest {
   target: Publication | null
   created_at: string
   resolved_at: string | null
+  /** «Всё-таки одобрить» отклонённую заявку на публикацию: пользователь её ещё не менял. */
+  can_reapprove: boolean
 }
 
 export interface Report {

@@ -1,5 +1,5 @@
-import { Alert, Button, Card, Empty, Flex, InputNumber, Pagination, Segmented, Select, Space, Spin, Tag, Typography } from 'antd'
-import { CheckOutlined, CloseOutlined } from '@ant-design/icons'
+import { Alert, Button, Card, Empty, Flex, InputNumber, Pagination, Popconfirm, Segmented, Select, Space, Spin, Tag, Tooltip, Typography } from 'antd'
+import { CheckOutlined, CloseOutlined, UndoOutlined } from '@ant-design/icons'
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import { useState } from 'react'
 import { api } from '../api/client'
@@ -34,6 +34,11 @@ export function RequestsPage() {
   const approve = useMutation({
     mutationFn: (r: ModerationRequest) => api.post(`/moderation-requests/${r.id}/approve`),
     onSuccess: () => { notify.ok('Одобрено — пользователь получит уведомление'); refresh() },
+    onError: notify.error,
+  })
+  const reapprove = useMutation({
+    mutationFn: (r: ModerationRequest) => api.post(`/moderation-requests/${r.id}/reapprove`),
+    onSuccess: () => { notify.ok('Опубликовано — пользователь получит уведомление «одобрено»'); refresh() },
     onError: notify.error,
   })
   const reject = useMutation({
@@ -88,13 +93,29 @@ export function RequestsPage() {
             </Space>
           }
           extra={
-            r.status === 'pending' && (
+            r.status === 'pending' ? (
               <Space>
                 <Button type="primary" icon={<CheckOutlined />} loading={approve.isPending && approve.variables?.id === r.id} onClick={() => approve.mutate(r)}>
                   Одобрить
                 </Button>
                 <Button danger icon={<CloseOutlined />} onClick={() => setRejecting(r)}>Отклонить</Button>
               </Space>
+            ) : r.status === 'rejected' && r.type === 'publish' && (
+              r.can_reapprove ? (
+                <Popconfirm
+                  title="Всё-таки одобрить?"
+                  description="Публикация появится в ленте, пользователь получит уведомление «одобрено»."
+                  okText="Одобрить"
+                  cancelText="Отмена"
+                  onConfirm={() => reapprove.mutate(r)}
+                >
+                  <Button icon={<UndoOutlined />} loading={reapprove.isPending && reapprove.variables?.id === r.id}>Всё-таки одобрить</Button>
+                </Popconfirm>
+              ) : (
+                <Tooltip title="Нельзя: пользователь уже исправил или удалил публикацию, либо по ней есть новая заявка">
+                  <Button icon={<UndoOutlined />} disabled>Всё-таки одобрить</Button>
+                </Tooltip>
+              )
             )
           }
         >
