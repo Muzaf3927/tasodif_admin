@@ -43,7 +43,7 @@ export function SettingsPage() {
           <Form.Item
             name="telegram_username"
             label="Username администратора (без @)"
-            extra="Сюда пользователи пишут «Подтвердить в Telegram», «Изменить» и «Написать в поддержку»."
+            extra="Аккаунт поддержки (не бот): сюда пользователи пишут «Изменить» и «Написать в поддержку»."
             rules={[{ required: true }, { pattern: /^[A-Za-z0-9_]{5,32}$/, message: '5–32 символа: латиница, цифры, _' }]}
           >
             <Input addonBefore="t.me/" style={{ maxWidth: 360 }} />

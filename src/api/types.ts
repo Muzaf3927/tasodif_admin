@@ -22,6 +22,8 @@ export interface UserBrief {
   id: number
   nickname: string
   phone: string
+  telegram_username: string | null
+  telegram_blocked: boolean
   gender: 'male' | 'female'
   birth_date: string
   age: number

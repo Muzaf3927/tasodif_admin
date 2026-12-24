@@ -4,7 +4,7 @@ import { Link } from 'react-router'
 import type { UserBrief } from '../api/types'
 import { fmtDate } from '../labels'
 
-/** Пользователь в админке: ник, телефон, возраст, город, бан/удаление. */
+/** Пользователь в админке: ник, телефон, Telegram, возраст, город, бан/удаление. */
 export function UserBriefView({ user, compact = false }: { user: UserBrief; compact?: boolean }) {
   return (
     <Flex gap={12} align="center">
@@ -22,6 +22,13 @@ export function UserBriefView({ user, compact = false }: { user: UserBrief; comp
           <Typography.Text type="secondary" copyable={{ text: user.phone }}>
             {user.phone}
           </Typography.Text>
+          {user.telegram_username && (
+            <Typography.Text type="secondary">
+              {' · '}
+              <a href={`https://t.me/${user.telegram_username}`} target="_blank" rel="noreferrer">@{user.telegram_username}</a>
+            </Typography.Text>
+          )}
+          {!compact && user.telegram_blocked && <Tag color="orange" style={{ marginLeft: 6 }}>Бот заблокирован</Tag>}
           {!compact && (
             <Typography.Text type="secondary">
               {' · '}
