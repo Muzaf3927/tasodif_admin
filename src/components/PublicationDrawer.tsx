@@ -101,7 +101,7 @@ function PhotoManager({ kind, p, onChange }: { kind: Kind; p: Publication; onCha
     ;[next[i], next[i + d]] = [next[i + d], next[i]]
     reorder.mutate(next)
   }
-  const max = kind === 'post' ? 3 : 5
+  const max = kind === 'post' ? 1 : 3
 
   return (
     <Flex gap={12} wrap>
