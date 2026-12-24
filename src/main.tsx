@@ -21,6 +21,7 @@ const AdminsPage = lazy(() => import('./pages/AdminsPage').then((m) => ({ defaul
 const ChatPage = lazy(() => import('./pages/ChatPage').then((m) => ({ default: m.ChatPage })))
 const CommentsPage = lazy(() => import('./pages/CommentsPage').then((m) => ({ default: m.CommentsPage })))
 const DashboardPage = lazy(() => import('./pages/DashboardPage').then((m) => ({ default: m.DashboardPage })))
+const FakeUsersPage = lazy(() => import('./pages/FakeUsersPage').then((m) => ({ default: m.FakeUsersPage })))
 const DictionariesPage = lazy(() => import('./pages/DictionariesPage').then((m) => ({ default: m.DictionariesPage })))
 const PublicationsPage = lazy(() => import('./pages/PublicationsPage').then((m) => ({ default: m.PublicationsPage })))
 const ReportsPage = lazy(() => import('./pages/ReportsPage').then((m) => ({ default: m.ReportsPage })))
@@ -57,6 +58,7 @@ const router = createBrowserRouter([
       { path: 'chats/:id', element: page(<ChatPage />) },
       { path: 'users', element: page(<UsersPage />) },
       { path: 'users/:id', element: page(<UserPage />) },
+      { path: 'fake-users', element: page(<AdminOnly><FakeUsersPage /></AdminOnly>) },
       { path: 'dictionaries', element: page(<AdminOnly><DictionariesPage /></AdminOnly>) },
       { path: 'settings', element: page(<AdminOnly><SettingsPage /></AdminOnly>) },
       { path: 'admins', element: page(<AdminOnly><AdminsPage /></AdminOnly>) },

@@ -15,6 +15,7 @@ export function UserBriefView({ user, compact = false }: { user: UserBrief; comp
             <Typography.Text strong>{user.nickname}</Typography.Text>
           </Link>
           <Typography.Text type="secondary">#{user.id}</Typography.Text>
+          {user.is_fake && <Tag color="geekblue">Фейк</Tag>}
           {user.is_banned && <Tag color="red">Забанен</Tag>}
           {user.deleted_at && <Tag color="volcano">Удалён</Tag>}
         </Space>
