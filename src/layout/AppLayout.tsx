@@ -1,6 +1,6 @@
 import { Badge, Button, Flex, Layout, Menu, Space, Spin, Tag, Typography, theme } from 'antd'
 import {
-  AuditOutlined, BarChartOutlined, BookOutlined, CommentOutlined, FileTextOutlined, LogoutOutlined,
+  AuditOutlined, BarChartOutlined, ExperimentOutlined, BookOutlined, CommentOutlined, FileTextOutlined, LogoutOutlined,
   MoonOutlined, RobotOutlined, SafetyOutlined, SettingOutlined, SunOutlined, TeamOutlined, WarningOutlined,
 } from '@ant-design/icons'
 import { useQuery } from '@tanstack/react-query'
@@ -53,6 +53,7 @@ export function AppLayout() {
     { key: '/comments', icon: <CommentOutlined />, label: 'Комментарии' },
     { key: '/users', icon: <TeamOutlined />, label: 'Пользователи' },
     isAdmin && { key: '/fake-users', icon: <RobotOutlined />, label: 'Фейковые пользователи' },
+    isAdmin && { key: '/test-users', icon: <ExperimentOutlined />, label: 'Тестовые аккаунты' },
     isAdmin && { key: '/dictionaries', icon: <BookOutlined />, label: 'Справочники' },
     isAdmin && { key: '/settings', icon: <SettingOutlined />, label: 'Настройки' },
     isAdmin && { key: '/admins', icon: <SafetyOutlined />, label: 'Админы и журнал' },
