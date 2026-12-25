@@ -3,8 +3,8 @@
 export const SECTION: Record<string, string> = {
   dating: 'Знакомства',
   family: 'Семья',
-  who: 'Кто он?',
-  search: 'Ищу тебя',
+  search: 'Найдись',
+  who: 'Мнения',
 }
 
 export const PUB_TYPE: Record<string, string> = {

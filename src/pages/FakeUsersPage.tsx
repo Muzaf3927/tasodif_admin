@@ -178,7 +178,7 @@ export function FakeUsersPage() {
         message="Чтобы новым пользователям было что посмотреть"
         description={
           <>
-            1. Создайте пользователя (ник, пол, возраст, город, аватар). 2. Нажмите «+ Анкета» или «+ Кто он?» / «+ Ищу тебя» — откроется черновик.
+            1. Создайте пользователя (ник, пол, возраст, город, аватар). 2. Нажмите «+ Анкета» или «+ Найдись» / «+ Мнения» — откроется черновик.
             3. В черновике заполните поля, добавьте фото и нажмите <b>«Опубликовать»</b>. Войти за фейкового пользователя нельзя; в статистике он не учитывается.
             Запросы на переписку к фейковым анкетам останутся без ответа.
           </>
@@ -219,8 +219,8 @@ export function FakeUsersPage() {
                   </a>
                 ))}
                 <Space size={4}>
-                  <Button size="small" icon={<PlusOutlined />} onClick={() => setPostTarget({ userId: u.id, section: 'who' })}>{SECTION.who}</Button>
                   <Button size="small" icon={<PlusOutlined />} onClick={() => setPostTarget({ userId: u.id, section: 'search' })}>{SECTION.search}</Button>
+                  <Button size="small" icon={<PlusOutlined />} onClick={() => setPostTarget({ userId: u.id, section: 'who' })}>{SECTION.who}</Button>
                 </Space>
               </Flex>
             ),

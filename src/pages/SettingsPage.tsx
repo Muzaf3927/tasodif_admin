@@ -8,8 +8,8 @@ import { useNotify } from '../hooks'
 const TEXTS: { key: keyof Settings; title: string; hint: string }[] = [
   { key: 'rules', title: 'Правила', hint: 'Раздел «Поддержка» → «Правила»' },
   { key: 'faq', title: 'Частые вопросы', hint: 'Раздел «Поддержка» → «Частые вопросы»' },
-  { key: 'warning_who', title: 'Предупреждение «Кто он?»', hint: 'Показывается при первом входе в раздел, нужно принять' },
-  { key: 'warning_search', title: 'Предупреждение «Ищу тебя»', hint: 'Показывается при первом входе в раздел, нужно принять' },
+  { key: 'warning_search', title: 'Предупреждение «Найдись»', hint: 'Показывается при первом входе в раздел, нужно принять' },
+  { key: 'warning_who', title: 'Предупреждение «Мнения»', hint: 'Показывается при первом входе в раздел, нужно принять' },
 ]
 
 export function SettingsPage() {

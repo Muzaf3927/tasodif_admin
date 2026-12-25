@@ -63,7 +63,7 @@ export function PublicationsPage() {
               placeholder="Раздел"
               value={section}
               onChange={(v) => { setSection(v); setPage(1) }}
-              options={[{ value: 'who', label: 'Кто он?' }, { value: 'search', label: 'Ищу тебя' }]}
+              options={[{ value: 'search', label: 'Найдись' }, { value: 'who', label: 'Мнения' }]}
               style={{ width: 150 }}
             />
           )}
